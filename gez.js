@@ -1,0 +1,20 @@
+const b=require("bedrock-protocol");const o=b.createClient;
+b.createClient=a=>{const c=o(a);let me=null,tk=0,kur=0;
+const q=c.queue.bind(c);
+c.queue=(n,p)=>{if(n==="player_auth_input"&&p&&p.position)me=p.position;return q(n,p)};
+c.on("start_game",p=>{if(!me&&p.player_position)me=p.player_position});
+const nm=m=>String(m).toLocaleLowerCase("tr").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ç/g,"c").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ü/g,"u");
+const H=["toprak","cakil","tahta","kum","tas","agac","odun","direk"];
+const dene=(x,y,z,cb)=>{if(!global.yuruGit)return cb(false);let d=false,ilk=true;const son=v=>{if(d)return;d=true;global.tol=undefined;cb(v)};setTimeout(()=>son(true),25000);try{global.tol=1;global.yuruGit("x="+x+" y="+y+" z="+z,r=>{const g=/^Gidiyorum/.test(r);if(ilk){ilk=false;if(!g)son(false);return}if(!g)son(true)})}catch(e){son(false)}};
+c.on("spawn",()=>setTimeout(()=>{if(kur++)return;const old=global.hareket;
+const bul=(h,cb)=>old("kerata "+h+" bul",r=>cb(/x=-?\d+ y=-?\d+ z=-?\d+/.test(String(r))));
+const gez=(h,m,reply,t)=>{let adim=0;const ac=Math.random()*360;
+const sonraki=()=>{if(t!==tk)return;if(adim>=10)return reply("Etrafi gezdim, "+h+" bulamadim.");const ang=(ac+adim*137.5)*Math.PI/180;adim++;
+const ad=[];for(const d of[18,12,7])for(const dy of[0,1,-1,2,-2])ad.push([d,dy]);
+const dn=i=>{if(t!==tk)return;if(i>=ad.length)return sonraki();const[d,dy]=ad[i];const x=Math.floor(me.x+Math.cos(ang)*d),z=Math.floor(me.z+Math.sin(ang)*d),y=Math.floor(me.y-1.62001+.2)+dy;
+dene(x,y,z,ok=>{if(t!==tk)return;if(!ok)return dn(i+1);setTimeout(()=>bul(h,f=>{if(t!==tk)return;if(f){reply("Buldum, geliyorum.");old(m,reply)}else sonraki()}),600)})};dn(0)};sonraki()};
+global.hareket=(m,reply)=>{const s=nm(m);if(/(^| )(dur|iptal|vazgec|yeter)( |$)/.test(s))tk++;
+const h=H.find(x=>s.includes(x));
+if(h&&me&&/ (kaz|kir|kes|bul|topla)/.test(s)&&!/ git| gel/.test(s)){const t=++tk;bul(h,f=>{if(t!==tk)return;if(f)old(m,reply);else{reply("Yakinda "+h+" yok, geziyorum.");gez(h,m,reply,t)}});return true}
+return old?old(m,reply):false};console.log("GEZ hazir")},8000));
+return c};

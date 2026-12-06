@@ -1,0 +1,12 @@
+node_modules/
+auth/
+.env
+.env.*
+*.log
+*.bak
+*.bak*
+*.bak?
+*.tar.gz
+.DS_Store
+
+*.txt
